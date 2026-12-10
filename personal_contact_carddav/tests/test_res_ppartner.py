@@ -14,11 +14,15 @@ class TestResPpartner(common.TransactionCase):
             'name': 'Test User 1',
             'login': 'testuser1',
             'groups_id': [(6, 0, [cls.env.ref('base.group_user').id])],
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
         cls.other_user = cls.env['res.users'].create({
             'name': 'Test User 2',
             'login': 'testuser2',
             'groups_id': [(6, 0, [cls.env.ref('base.group_user').id])],
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
 
     def test_create_with_default_user(self):
